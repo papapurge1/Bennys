@@ -60,10 +60,14 @@
             <button class="primary-button" type="submit">Post Contract</button>
           </form>
           <aside class="webhook-card">
-            <p class="eyebrow">Discord Automation</p><h2>Acceptance Webhook</h2>
-            <p>When a contract is accepted, the secure Netlify function sends a notification to Discord.</p>
-            <p class="hint">Set <strong>DISCORD_WEBHOOK_URL</strong> in Netlify: Project configuration → Environment variables. Do not paste your private webhook URL into the website.</p>
-            <button class="secondary-button" id="testWebhook" type="button">Test Discord Webhook</button>
+            <p class="eyebrow">Discord Automation</p><h2>Direct Acceptance Webhook</h2>
+            <p>When a contract is accepted, the accepter’s browser sends the Discord alert directly.</p>
+            <label>Accepted-contract webhook URL<input id="directAcceptWebhookUrl" type="url" placeholder="https://discord.com/api/webhooks/..." /></label>
+            <button class="secondary-button" id="saveAcceptWebhook" type="button">Save Acceptance Webhook</button>
+            <label>Completed-work-order webhook URL<input id="directCompleteWebhookUrl" type="url" placeholder="https://discord.com/api/webhooks/..." /></label>
+            <button class="secondary-button" id="saveCompleteWebhook" type="button">Save Completion Webhook</button>
+            <p class="hint">This is intentionally shared with the board so every user can alert Discord. Anyone with access to the site can view this URL.</p>
+            <div class="webhook-tests"><button class="secondary-button" id="testAcceptWebhook" type="button">Test Acceptance Webhook</button><button class="secondary-button" id="testCompleteWebhook" type="button">Test Completion Webhook</button></div>
             <p class="hint" id="webhookTestResult" aria-live="polite"></p>
           </aside>
         </div>
