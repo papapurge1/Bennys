@@ -52,7 +52,10 @@
               <label>How much<input id="contractAmount" required min="1" step="1" type="number" placeholder="0" /></label>
               <label>Payout ($)<input id="contractPayout" required min="0" step="1" type="number" placeholder="0" /></label>
             </div>
-            <label>Time to complete (hours)<input id="contractHours" required min="0.1" step="0.1" type="number" placeholder="e.g. 24" /></label>
+            <div class="form-row">
+              <label>Time to complete<input id="contractDuration" required min="1" step="1" type="number" placeholder="e.g. 24" /></label>
+              <label>Time unit<select id="contractDurationUnit"><option value="seconds">Seconds</option><option value="hours" selected>Hours</option><option value="days">Days</option></select></label>
+            </div>
             <label>Extra instructions <textarea id="contractNotes" maxlength="300" placeholder="Optional notes for the mechanic..."></textarea></label>
             <button class="primary-button" type="submit">Post Contract</button>
           </form>
@@ -60,12 +63,19 @@
             <p class="eyebrow">Discord Automation</p><h2>Acceptance Webhook</h2>
             <p>When a contract is accepted, the secure Netlify function sends a notification to Discord.</p>
             <p class="hint">Set <strong>DISCORD_WEBHOOK_URL</strong> in Netlify: Project configuration → Environment variables. Do not paste your private webhook URL into the website.</p>
+            <button class="secondary-button" id="testWebhook" type="button">Test Discord Webhook</button>
+            <p class="hint" id="webhookTestResult" aria-live="polite"></p>
           </aside>
         </div>
       </section>
 
       <section class="view" id="historyView">
         <div class="section-heading"><div><p class="eyebrow">Records</p><h2>Completed & Incomplete</h2></div><button class="text-button" id="clearHistory" type="button">Clear history</button></div>
+        <section class="weekly-summary" aria-label="This week's completed-contract summary">
+          <div class="summary-heading"><div><p class="eyebrow">Monday–Sunday</p><h3>This Week’s Materials & Payouts</h3></div><span id="weekRange"></span></div>
+          <div class="summary-totals"><div><span>Total materials bought</span><strong id="weeklyMaterials">0</strong></div><div><span>Total spent</span><strong id="weeklySpent">$0</strong></div><div><span>Paid out</span><strong id="weeklyPaid">$0</strong></div></div>
+          <div class="week-timeline" id="weekTimeline"></div>
+        </section>
         <div class="history-list" id="historyContracts"></div>
       </section>
     </main>
